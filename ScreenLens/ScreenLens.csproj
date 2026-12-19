@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows.Media.Ocr 등 WinRT API를 쓰기 위해 Windows 10 SDK 버전을 명시 -->
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- 트레이 아이콘(NotifyIcon)과 화면 캡처(System.Drawing) -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>ScreenLens</AssemblyName>
+    <RootNamespace>ScreenLens</RootNamespace>
+    <!-- 배포 시 .NET 런타임을 함께 넣어서 사용자가 따로 설치할 필요가 없게 한다 -->
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- 배포판에는 한국어 외의 .NET 메시지 번역 파일을 넣지 않는다 -->
+    <SatelliteResourceLanguages>ko</SatelliteResourceLanguages>
+    <!-- WPF 앱이라 DPI는 app.manifest로 설정한다 (WinForms 전용 경고) -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <!-- WPF와 WinForms 타입 이름 충돌(Application, Point 등)을 막기 위해 WinForms 전역 using은 뺀다 -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.20.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.24.4" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
+  </ItemGroup>
+
+  <!-- 첫 실행 때 내려받을 파일 목록 (mt_eval/scripts/make_download_list.py로 만든다) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Setup\downloads.json" LogicalName="ScreenLens.downloads.json" />
+  </ItemGroup>
+
+</Project>

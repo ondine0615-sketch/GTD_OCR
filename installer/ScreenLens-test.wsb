@@ -1,0 +1,17 @@
+<Configuration>
+  <!-- 깨끗한 Windows에서 설치부터 시험하기. 더블클릭하면 샌드박스가 열리고 바탕 화면의 output 폴더에 설치 파일이 있다.
+       창을 닫으면 샌드박스 안에서 한 일은 모두 사라진다. -->
+  <VGpu>Enable</VGpu>
+  <Networking>Enable</Networking>
+  <MemoryInMB>8192</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\Users\kyu\Desktop\roman\screen_lens\installer\output</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\output</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>explorer.exe C:\Users\WDAGUtilityAccount\Desktop\output</Command>
+  </LogonCommand>
+</Configuration>
