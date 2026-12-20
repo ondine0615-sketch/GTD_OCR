@@ -33,24 +33,7 @@
 1. `installer/output/ScreenLens-Setup-*.exe`를 실행해 설치. (빌드 방법은 아래 참고)
 2. 처음 실행하면 필요한 구성 요소와 번역 모델을 내려받습니다. 트레이 메뉴의 **구성 요소 확인**에서 상태 확인 가능.
 3. 이후 트레이 아이콘을 더블클릭하면 설정 창이 열립니다.
-   
-
-API 키는 이 PC에만 저장되고 코드에는 들어 있지 않아요.
-
-## 개발자용: 빌드
-
-필요한 것: Windows 10 이상, .NET 10 SDK, (선택) Inno Setup 6 (설치 파일 만들 때).
-
-```powershell
-cd ScreenLens
-dotnet build ScreenLens.csproj -c Debug
-dotnet run --project ScreenLens.csproj
-```
-
-창 없이 만화 번역만 돌려 보는 개발용 명령:
-
-```powershell
-ScreenLens.exe --translate-book <폴더 또는 zip·cbz> <결과 기록 파일.txt>
+    
 ```
 
 ## 테스트 부탁드림
