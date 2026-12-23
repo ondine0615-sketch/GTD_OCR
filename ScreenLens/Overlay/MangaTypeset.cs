@@ -451,18 +451,31 @@ internal static class MangaTypeset
                 var (B, G, R) = img.At(x0 + x, y0 + y);
                 wall[y * w + x] = Math.Abs(R - bg.R) + Math.Abs(G - bg.G) + Math.Abs(B - bg.B) > 120;
             }
-        bool In(Rect q, int x, int y) => x0 + x >= q.Left && x0 + x < q.Right && y0 + y >= q.Top && y0 + y < q.Bottom;
-        var seen = new bool[n]; var queue = new Queue<int>();
+        // 한 점만 닿아도 이어졌다고 보면, 글자 상자 모서리가 옆 말풍선이나 바깥 여백에 걸칠 때 다른 말풍선끼리 합쳐진다.
+        // 그래서 두 상자 모두 바탕의 절반 이상이 한 덩어리에 들어 있을 때만 이어진 것으로 본다
+        // (저장한 59쪽의 후보 81쌍: 같은 말풍선은 0.87 이상, 다른 말풍선은 0.05 이하).
+        bool In(Rect q, int i) { int x = x0 + i % w, y = y0 + i / w; return x >= q.Left && x < q.Right && y >= q.Top && y < q.Bottom; }
+        int openA = 0, openB = 0;
         for (var i = 0; i < n; i++)
-            if (!wall[i] && In(a, i % w, i / w)) { seen[i] = true; queue.Enqueue(i); }
-        while (queue.Count > 0)
+            if (!wall[i]) { if (In(a, i)) openA++; if (In(b, i)) openB++; }
+        if (openA == 0 || openB == 0) return false;
+        var seen = new bool[n]; var queue = new Queue<int>();
+        for (var start = 0; start < n; start++)
         {
-            var i = queue.Dequeue(); int x = i % w, y = i / w;
-            if (In(b, x, y)) return true;
-            if (x > 0 && !wall[i - 1] && !seen[i - 1]) { seen[i - 1] = true; queue.Enqueue(i - 1); }
-            if (x < w - 1 && !wall[i + 1] && !seen[i + 1]) { seen[i + 1] = true; queue.Enqueue(i + 1); }
-            if (y > 0 && !wall[i - w] && !seen[i - w]) { seen[i - w] = true; queue.Enqueue(i - w); }
-            if (y < h - 1 && !wall[i + w] && !seen[i + w]) { seen[i + w] = true; queue.Enqueue(i + w); }
+            if (wall[start] || seen[start] || !In(a, start)) continue;
+            int inA = 0, inB = 0;
+            seen[start] = true; queue.Enqueue(start);
+            while (queue.Count > 0)
+            {
+                var i = queue.Dequeue(); int x = i % w, y = i / w;
+                if (In(a, i)) inA++;
+                if (In(b, i)) inB++;
+                if (x > 0 && !wall[i - 1] && !seen[i - 1]) { seen[i - 1] = true; queue.Enqueue(i - 1); }
+                if (x < w - 1 && !wall[i + 1] && !seen[i + 1]) { seen[i + 1] = true; queue.Enqueue(i + 1); }
+                if (y > 0 && !wall[i - w] && !seen[i - w]) { seen[i - w] = true; queue.Enqueue(i - w); }
+                if (y < h - 1 && !wall[i + w] && !seen[i + w]) { seen[i + w] = true; queue.Enqueue(i + w); }
+            }
+            if (inA * 2 >= openA) return inB * 2 >= openB; // a의 바탕이 든 가장 큰 덩어리
         }
         return false;
     }
