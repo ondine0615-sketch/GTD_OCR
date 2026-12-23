@@ -50,4 +50,5 @@
 - 짧은 효과음이나 손글씨는 틀릴 수 있습니다.
 - 아직 미완성인 상태입니다. 중간중간 버그가 생기는데,, 시간 날때마다 계속해서 고치겠습니다. 
 
-
+## 출처
+- 이름 목록(`ScreenLens/Translate/names.tsv.gz`)은 [EDRDG](https://www.edrdg.org/)의 [JMnedict](https://www.edrdg.org/enamdict/enamdict_doc.html)로 만들었고, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 조건을 따릅니다. 읽기를 한글로 바꾸고 이름마다 하나씩만 골라 담았습니다.

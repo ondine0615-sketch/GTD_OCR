@@ -150,6 +150,7 @@ public partial class App : System.Windows.Application
         _settings = AppSettings.Load();
         _hotkeys = new HotkeyManager();
         _local = new LocalEngine(_settings.LocalServer);
+        if (_settings.Provider == AppSettings.ProviderLocal) NameBook.Preload();
         _lens = new LensController(_settings, EnsureKey, _local);
         CreateTray();
         RegisterHotkeys();

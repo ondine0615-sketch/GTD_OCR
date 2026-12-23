@@ -70,6 +70,8 @@ public sealed class LocalTranslator(LocalEngine engine, LocalEngine.ModelSpec ja
             return (i, t, lang: l);
         }).ToList();
         foreach (var g in groups.Where(g => g.lang == Lang.Keep)) onBlock(g.i, g.t);
+        // 이 페이지에 나온 이름을 먼저 모두 기억한다: 호칭 없이 먼저 나온 대사에서도 알아보게
+        foreach (var g in groups.Where(g => g.lang == Lang.Ja)) NameBook.Find(g.t);
 
         // 같은 페이지를 다시 번역하거나 같은 대사가 또 나오면 바로 보여 준다
         foreach (var g in groups.ToList())
@@ -133,10 +135,11 @@ public sealed class LocalTranslator(LocalEngine engine, LocalEngine.ModelSpec ja
             }
             else
             {
+                var src = lang == Lang.Ja ? Glossary.ReplaceNames(text) : text;
                 // Hy-MT2: 제조사 권장 지시문 (중국어가 끼면 중국어 지시문, 아니면 영어 지시문)
                 var prompt = lang == Lang.Zh
                     ? $"将以下文本翻译为韩语，注意只需要输出翻译后的结果，不要额外解释：\n\n{text.Trim()}"
-                    : $"Translate the following segment into Korean, without additional explanation.\n\n{text.Trim()}"
+                    : $"Translate the following segment into Korean, without additional explanation.\n\n{src.Trim()}"
                       + (Glossary.Match(text) is { } hint ? $"\n\n(용어: {hint})" : "");
                 var body = new JsonObject
                 {

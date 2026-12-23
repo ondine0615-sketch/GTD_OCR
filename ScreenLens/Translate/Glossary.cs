@@ -64,6 +64,22 @@ public static class Glossary
         }
     }
 
+    /// <summary>
+    /// 일본어 대사 속 이름을 한글 읽기로 바꾼다. 사용자가 용어집에 적은 것과 겹치면 용어집을 따른다
+    /// (이름을 그대로 적었으면 그 번역으로 바꾸고, 다른 용어의 일부면 건드리지 않는다).
+    /// </summary>
+    public static string ReplaceNames(string text)
+    {
+        var mine = Current().Where(x => text.Contains(x.Src, StringComparison.Ordinal)).ToList();
+        foreach (var (src, dst, called) in NameBook.Find(text).OrderByDescending(n => n.Src.Length))
+        {
+            var own = mine.FirstOrDefault(x => x.Src == src).Dst;
+            if (own == null && mine.Any(x => x.Src.Contains(src) || src.Contains(x.Src))) continue;
+            text = NameBook.Replace(text, src, own ?? dst, called);
+        }
+        return text;
+    }
+
     /// <summary>이 말풍선에 들어 있는 용어를 "A=B, C=D" 형태로. 없으면 null.</summary>
     public static string? Match(string text)
     {

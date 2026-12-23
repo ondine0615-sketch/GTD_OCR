@@ -37,6 +37,7 @@
   <!-- 첫 실행 때 내려받을 파일 목록 (mt_eval/scripts/make_download_list.py로 만든다) -->
   <ItemGroup>
     <EmbeddedResource Include="Setup\downloads.json" LogicalName="ScreenLens.downloads.json" />
+    <EmbeddedResource Include="Translate\names.tsv.gz" LogicalName="ScreenLens.names.tsv.gz" />
   </ItemGroup>
 
 </Project>
