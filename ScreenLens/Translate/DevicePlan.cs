@@ -26,11 +26,11 @@ public sealed record DevicePlan(LocalEngine.ModelSpec Ja, LocalEngine.ModelSpec 
     /// <summary>안내 문구용 이름.</summary>
     public static string Describe(string tier) => tier switch
     {
-        AppSettings.DeviceGpu => "GPU 최고 품질 (일본어 12B / 영어 7B)",
-        AppSettings.DeviceGpuSmall => "GPU (1.8B)",
-        AppSettings.DeviceGpuFast => "GPU 가장 빠르게 (1.8B 4비트)",
-        AppSettings.DeviceCpu => "CPU 품질 우선 (1.8B)",
-        AppSettings.DeviceCpuFast => "CPU (1.8B 4비트)",
+        AppSettings.DeviceGpu => "GPU · 고품질 모델",
+        AppSettings.DeviceGpuSmall => "GPU · 빠른 모델",
+        AppSettings.DeviceGpuFast => "GPU · 빠른 모델 가벼운 버전",
+        AppSettings.DeviceCpu => "CPU · 빠른 모델",
+        AppSettings.DeviceCpuFast => "CPU · 빠른 모델 가벼운 버전",
         _ => tier,
     };
 

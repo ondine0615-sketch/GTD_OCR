@@ -167,16 +167,16 @@
  ],
  "small-q8": [
   {
-   "path": "models/hymt2-1.8b-student2-q8.gguf",
+   "path": "models/hymt2-1.8b-student3b-q8.gguf",
    "size": 1908528352,
-   "sha256": "157da0928506d513a2741d28858ebb78ca872ba4d35f5fd83cc4d8f7c4c28362"
+   "sha256": "064898154b6b5ff951d919bf7e2f4db828d8e2b508920cf616934d0f7b5b4ea3"
   }
  ],
  "small-q4": [
   {
-   "path": "models/hymt2-1.8b-student2-q4.gguf",
+   "path": "models/hymt2-1.8b-student3b-q4.gguf",
    "size": 1133080576,
-   "sha256": "ed964dfa14721dcf48ae72ba6e6020f0a307bad53386cbe2e832501e9ec7fc48"
+   "sha256": "eb2005aad5d5951ff25adb1a6d7d1e2c91a15d77d1e134ff44f533c57b5bbb3d"
   }
  ],
  "big-ja": [

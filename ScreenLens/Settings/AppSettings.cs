@@ -84,8 +84,8 @@ public sealed class AppSettings
     public string Device { get; set; } = DeviceAuto;
 
     /// <summary>작은 모델 (12B를 따라 배운 Hy-MT2 1.8B). 일본어·영어 모두 이 모델 하나로 번역한다.</summary>
-    [JsonIgnore] public string LocalSmall => ResolveLocal(null, Path.Combine("models", "hymt2-1.8b-student2-q8.gguf"));
-    [JsonIgnore] public string LocalSmallFast => ResolveLocal(null, Path.Combine("models", "hymt2-1.8b-student2-q4.gguf"));
+    [JsonIgnore] public string LocalSmall => ResolveLocal(null, Path.Combine("models", "hymt2-1.8b-student3b-q8.gguf"));
+    [JsonIgnore] public string LocalSmallFast => ResolveLocal(null, Path.Combine("models", "hymt2-1.8b-student3b-q4.gguf"));
     public string ClaudeModel { get; set; } = ModelAccurate;
     public string? ClaudeKeyProtected { get; set; }
 

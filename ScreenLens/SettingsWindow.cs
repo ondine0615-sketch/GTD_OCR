@@ -134,11 +134,11 @@ internal sealed class SettingsWindow : Window
         foreach (var (tag, label) in new[]
                  {
                      (AppSettings.DeviceAuto, "자동 — GPU가 있으면 GPU, 없으면 CPU"),
-                     (AppSettings.DeviceGpuSmall, "GPU · 1.8B 학습 모델"),
-                     (AppSettings.DeviceGpuFast, "GPU · 1.8B 4비트 (가장 빠르게)"),
-                     (AppSettings.DeviceGpu, "GPU · 12B / 7B (최고 품질)"),
-                     (AppSettings.DeviceCpuFast, "CPU · 1.8B 4비트"),
-                     (AppSettings.DeviceCpu, "CPU · 1.8B 8비트 (품질 우선)"),
+                     (AppSettings.DeviceGpuSmall, "GPU · 빠른 모델 (추천)"),
+                     (AppSettings.DeviceGpuFast, "GPU · 빠른 모델 가벼운 버전 (가장 빠르게)"),
+                     (AppSettings.DeviceGpu, "GPU · 고품질 모델 (느림)"),
+                     (AppSettings.DeviceCpuFast, "CPU · 빠른 모델 가벼운 버전"),
+                     (AppSettings.DeviceCpu, "CPU · 빠른 모델 (품질 우선)"),
                  })
         {
             var c = Card(label, "");
@@ -356,11 +356,11 @@ internal sealed class SettingsWindow : Window
             speedNote.Text = device switch
             {
                 AppSettings.DeviceAuto => hwText,
-                AppSettings.DeviceGpuFast => "1.8B 4비트 모델을 GPU로 돌려요. 번역이 약 30% 빨라지고 품질은 조금 낮아요.",
-                AppSettings.DeviceGpu => "일본어 12B, 영어 7B 모델을 GPU로 돌려요. 약 5배 느려요. NVIDIA 8GB 이상이 필요해요.",
-                AppSettings.DeviceGpuSmall => "1.8B 학습 모델을 GPU로 돌려요. 빠르고 품질도 괜찮아요.",
-                AppSettings.DeviceCpuFast => "GPU 없이 CPU로 돌려요. 1.8B 4비트 모델이라 빠른 편이에요.",
-                AppSettings.DeviceCpu => "GPU 없이 CPU로 돌려요. 1.8B 8비트 모델이라 품질은 좋지만 약 1.5배 느려요.",
+                AppSettings.DeviceGpuFast => "빠른 모델의 가벼운 버전을 GPU로 돌려요. 번역이 약 30% 빨라지고 품질은 조금 낮아요.",
+                AppSettings.DeviceGpu => "고품질 모델을 GPU로 돌려요. 약 5배 느려요. NVIDIA 8GB 이상이 필요해요.",
+                AppSettings.DeviceGpuSmall => "빠른 모델을 GPU로 돌려요. 빠르고 품질도 괜찮아요.",
+                AppSettings.DeviceCpuFast => "GPU 없이 CPU로 돌려요. 빠른 모델의 가벼운 버전이라 CPU에서도 빠른 편이에요.",
+                AppSettings.DeviceCpu => "GPU 없이 CPU로 돌려요. 빠른 모델의 원래 버전이라 품질은 더 좋지만, 가벼운 버전보다 약 1.5배 느려요.",
                 _ => "",
             };
             foreach (var (tag, c) in devCards) Mark(c, tag == device);
