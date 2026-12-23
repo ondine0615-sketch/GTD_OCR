@@ -94,11 +94,14 @@ public sealed partial class MangaReader : IDisposable
     private readonly StringBuilder _profText = new();
     private void Mark(string stage) { _profText.Append($"{stage} {_prof.ElapsedMilliseconds}ms · "); _prof.Restart(); }
 
+    /// <summary>글자 읽기 모델 폴더. 모델을 바꾸면 이름도 바꾼다: 예전 설치본은 옛 파일의 SHA-256을 확인하고, 이미 있는 파일은 다시 받지 않는다.</summary>
+    private const string OcrFolder = "ocr2";
+
     public static bool FilesExist(string dir) =>
-        File.Exists(Path.Combine(dir, "detector", "detector.onnx")) && File.Exists(Path.Combine(dir, "ocr", "encoder_model.onnx"))
+        File.Exists(Path.Combine(dir, "detector", "detector.onnx")) && File.Exists(Path.Combine(dir, OcrFolder, "encoder_model.onnx"))
         // 배포판에는 decoder_argmax.onnx만 넣는다 (decoder_model.onnx는 개발용 비교에만 쓴다)
-        && (File.Exists(Path.Combine(dir, "ocr", "decoder_argmax.onnx")) || File.Exists(Path.Combine(dir, "ocr", "decoder_model.onnx")))
-        && File.Exists(Path.Combine(dir, "ocr", "vocab.txt"));
+        && (File.Exists(Path.Combine(dir, OcrFolder, "decoder_argmax.onnx")) || File.Exists(Path.Combine(dir, OcrFolder, "decoder_model.onnx")))
+        && File.Exists(Path.Combine(dir, OcrFolder, "vocab.txt"));
 
     /// <param name="cpu">번역 장치를 CPU로 고른 경우: GPU가 있어도 글자 인식도 CPU로 (GPU를 전혀 쓰지 않게)</param>
     public MangaReader(string dir, bool cpu = false)
@@ -109,18 +112,18 @@ public sealed partial class MangaReader : IDisposable
         // 개발용: SCREENLENS_INT8=1 이면 CPU에서 8비트로 줄인 모델(*_int8.onnx, mt_eval/scripts/quantize_manga_cpu.py)을 쓴다.
         // 기본은 끔: 2026-12-15 CPU 측정에서 인식이 9%만 빨라지고(1.64→1.49초) 읽은 글 209줄 중 54줄이 달라졌다.
         var int8 = !gpu && Environment.GetEnvironmentVariable("SCREENLENS_INT8") == "1";
-        string Pick(string name) => int8 && File.Exists(Path.Combine(dir, "ocr", name + "_int8.onnx"))
-            ? Path.Combine(dir, "ocr", name + "_int8.onnx") : Path.Combine(dir, "ocr", name + ".onnx");
+        string Pick(string name) => int8 && File.Exists(Path.Combine(dir, OcrFolder, name + "_int8.onnx"))
+            ? Path.Combine(dir, OcrFolder, name + "_int8.onnx") : Path.Combine(dir, OcrFolder, name + ".onnx");
         _enc = new InferenceSession(Pick("encoder_model"), opts);
         // decoder_argmax.onnx: 원래 디코더에 '가장 점수 높은 글자 번호' 출력(next_ids)을 덧붙인 것 (mt_eval/scripts/add_argmax.py).
         // 매 단계 글자 점수 전체(말풍선 수 × 길이 × 6144)를 GPU에서 가져오지 않아도 돼서 빠르다. 없으면 원래 디코더.
-        var argmax = Path.Combine(dir, "ocr", "decoder_argmax.onnx");
+        var argmax = Path.Combine(dir, OcrFolder, "decoder_argmax.onnx");
         _argmaxOut = File.Exists(argmax) && Environment.GetEnvironmentVariable("SCREENLENS_NOARGMAX") != "1"; // 개발용 비교 스위치
-        if (!_argmaxOut && !File.Exists(Path.Combine(dir, "ocr", "decoder_model.onnx"))) _argmaxOut = File.Exists(argmax);
-        var decPath = _argmaxOut ? Pick("decoder_argmax") : Path.Combine(dir, "ocr", "decoder_model.onnx");
+        if (!_argmaxOut && !File.Exists(Path.Combine(dir, OcrFolder, "decoder_model.onnx"))) _argmaxOut = File.Exists(argmax);
+        var decPath = _argmaxOut ? Pick("decoder_argmax") : Path.Combine(dir, OcrFolder, "decoder_model.onnx");
         // (끝부분 몇 단계만 CPU로 돌리는 것도 재 봤지만 페이지마다 들쭉날쭉하고 평균 이득이 없었다)
         _dec = new InferenceSession(decPath, opts);
-        _vocab = File.ReadAllLines(Path.Combine(dir, "ocr", "vocab.txt"), Encoding.UTF8);
+        _vocab = File.ReadAllLines(Path.Combine(dir, OcrFolder, "vocab.txt"), Encoding.UTF8);
     }
 
     private readonly bool _argmaxOut;
@@ -617,8 +620,8 @@ public sealed partial class MangaReader : IDisposable
         o.AppendExecutionProvider_DML(0);
         o.ProfileOutputPathPrefix = prefix; // 켜기 전에 정해야 적용된다
         o.EnableProfiling = true;
-        var file = File.Exists(Path.Combine(dir, "ocr", "decoder_argmax.onnx")) ? "decoder_argmax.onnx" : "decoder_model.onnx";
-        using var dec = new InferenceSession(Path.Combine(dir, "ocr", file), o);
+        var file = File.Exists(Path.Combine(dir, OcrFolder, "decoder_argmax.onnx")) ? "decoder_argmax.onnx" : "decoder_model.onnx";
+        using var dec = new InferenceSession(Path.Combine(dir, OcrFolder, file), o);
         var hidden = new DenseTensor<float>([14, 197, 192]);
         var ids = new DenseTensor<long>([14, 20]);
         for (var i = 0; i < ids.Length; i++) ids.Buffer.Span[i] = 2 + i % 100;
@@ -637,7 +640,7 @@ public sealed partial class MangaReader : IDisposable
             foreach (var boxes in new[] { 4, 8, 14 })
             {
                 var o = new SessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL, IntraOpNumThreads = threads, InterOpNumThreads = 1 };
-                using var dec = new InferenceSession(Path.Combine(dir, "ocr", "decoder_model.onnx"), o);
+                using var dec = new InferenceSession(Path.Combine(dir, OcrFolder, "decoder_model.onnx"), o);
                 void Seq(int steps)
                 {
                     var hidden = new DenseTensor<float>([1, 197, 192]);
@@ -658,7 +661,7 @@ public sealed partial class MangaReader : IDisposable
             SessionOptions o;
             if (gpu) { o = new SessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL, EnableMemoryPattern = false, ExecutionMode = ExecutionMode.ORT_SEQUENTIAL }; o.AppendExecutionProvider_DML(0); }
             else o = new SessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL };
-            using var dec = new InferenceSession(Path.Combine(dir, "ocr", "decoder_model.onnx"), o);
+            using var dec = new InferenceSession(Path.Combine(dir, OcrFolder, "decoder_model.onnx"), o);
             foreach (var n in new[] { 1, 4, 14 })
                 foreach (var len in new[] { 1, 5, 10, 20, 30 })
                 {

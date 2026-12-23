@@ -6,17 +6,17 @@
    "sha256": "065744e91c0594ad8663aa8b870ce3fb27222942eded5a3cc388ce23421bd195"
   },
   {
-   "path": "models/manga/ocr/encoder_model.onnx",
+   "path": "models/manga/ocr2/encoder_model.onnx",
    "size": 22356885,
-   "sha256": "f87668ae0f62d6f032dac6b213e8c0fea84cd15895ac8cab624cc9a2f49d4a27"
+   "sha256": "6007361f1539bd4fe49b5069c3ff428b566c5ef94bda062c5ae40959acb9a337"
   },
   {
-   "path": "models/manga/ocr/decoder_argmax.onnx",
+   "path": "models/manga/ocr2/decoder_argmax.onnx",
    "size": 118053601,
-   "sha256": "dc73905c60478ae47af1e5b6044483959894f8dcc7869d2b4a259a348c023154"
+   "sha256": "139f084f1cc9eedb90d0862b6dcbba5832c8bcc7058411657b33260f6ba26c8f"
   },
   {
-   "path": "models/manga/ocr/vocab.txt",
+   "path": "models/manga/ocr2/vocab.txt",
    "size": 24072,
    "sha256": "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899b78aa594d"
   }

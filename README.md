@@ -52,3 +52,4 @@
 
 ## 출처
 - 이름 목록(`ScreenLens/Translate/names.tsv.gz`)은 [EDRDG](https://www.edrdg.org/)의 [JMnedict](https://www.edrdg.org/enamdict/enamdict_doc.html)로 만들었고, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 조건을 따릅니다. 읽기를 한글로 바꾸고 이름마다 하나씩만 골라 담았습니다.
+- 만화 글자 읽기 모델은 [manga-ocr](https://github.com/kha-white/manga-ocr) 계열 모델을 [Manga109-s](http://www.manga109.org/) 데이터셋과 직접 그린 문장으로 추가 학습한 것입니다.
