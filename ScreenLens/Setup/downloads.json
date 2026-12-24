@@ -178,19 +178,5 @@
    "size": 1133080576,
    "sha256": "eb2005aad5d5951ff25adb1a6d7d1e2c91a15d77d1e134ff44f533c57b5bbb3d"
   }
- ],
- "big-ja": [
-  {
-   "path": "models/jakovn-12b-v2-q4.gguf",
-   "size": 7300777344,
-   "sha256": "79060d51d166d5e8675ebd4ba04397dcd355070993ae22542aec8fcd30a28f89"
-  }
- ],
- "big-en": [
-  {
-   "path": "models/hymt2-7b-q4.gguf",
-   "size": 4624648896,
-   "sha256": "9f96256500f3fc1ab4d64336b58f52a949a95ad7516b0c229476eef782f9f77b"
-  }
  ]
 }

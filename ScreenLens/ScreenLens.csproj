@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <!-- Windows.Media.Ocr 등 WinRT API를 쓰기 위해 Windows 10 SDK 버전을 명시 -->
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
@@ -39,6 +39,11 @@
   <ItemGroup>
     <EmbeddedResource Include="Setup\downloads.json" LogicalName="ScreenLens.downloads.json" />
     <EmbeddedResource Include="Translate\names.tsv.gz" LogicalName="ScreenLens.names.tsv.gz" />
+  </ItemGroup>
+
+  <!-- 라이선스 고지: 앱 폴더의 licenses 폴더로 함께 배포한다 -->
+  <ItemGroup>
+    <Content Include="..\licenses\**" Link="licenses\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

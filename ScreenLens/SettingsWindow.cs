@@ -109,8 +109,10 @@ internal sealed class SettingsWindow : Window
         keyArea.Children.Add(KeyBlock(AppSettings.ProviderGpt, "GPT (OpenAI)", "platform.openai.com/api-keys"));
         keyArea.Children.Add(KeyBlock(AppSettings.ProviderGemini, "Gemini (Google)", "aistudio.google.com/apikey"));
 
-        // 속도와 품질: 자동 / 가장 빠르게 / 최고 품질
-        var speedRow = new UniformGrid { Columns = 3 };
+        // 속도와 품질: 자동 / 가장 빠르게 / 최고 품질 (고품질 모델 파일이 있을 때만)
+        var hasBig = Translate.DevicePlan.HasBigModels(s);
+        if (!hasBig && device == AppSettings.DeviceGpu) device = AppSettings.DeviceAuto;
+        var speedRow = new UniformGrid { Columns = hasBig ? 3 : 2 };
         var speedSegs = new Dictionary<string, Border>();
         void AddSpeed(string tag, string label)
         {
@@ -126,7 +128,7 @@ internal sealed class SettingsWindow : Window
         }
         AddSpeed(AppSettings.DeviceAuto, "자동 (추천)");
         AddSpeed(AppSettings.DeviceGpuFast, "가장 빠르게");
-        AddSpeed(AppSettings.DeviceGpu, "최고 품질");
+        if (hasBig) AddSpeed(AppSettings.DeviceGpu, "최고 품질");
 
         // 고급: 장치 여섯 가지와 Claude 모델
         var advToggle = new TextBlock { Text = "고급 설정 ▸", Foreground = FgDim, Cursor = Cursors.Hand, Margin = new Thickness(0, 12, 0, 8) };
@@ -141,6 +143,7 @@ internal sealed class SettingsWindow : Window
                      (AppSettings.DeviceCpu, "CPU · 빠른 모델 (품질 우선)"),
                  })
         {
+            if (tag == AppSettings.DeviceGpu && !hasBig) continue;
             var c = Card(label, "");
             c.Margin = new Thickness(0, 0, 0, 6);
             c.Padding = new Thickness(12, 7, 12, 7);

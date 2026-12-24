@@ -1,0 +1,22 @@
+﻿ScreenLens 번역 모델 이용 조건
+
+ScreenLens가 처음 실행될 때 내려받는 내장 번역 모델(hymt2-1.8b-student 계열)에 적용됩니다.
+Claude, GPT, Gemini API로 번역할 때는 각 서비스의 약관을 따릅니다.
+
+1. 이 모델은 Tencent의 Hy-MT2-1.8B(Apache License 2.0)를 수정한 것입니다.
+   ScreenLens에서 일본어→한국어 번역 데이터로 추가 학습하고 GGUF 형식으로 변환했습니다.
+
+2. 학습 데이터의 한국어 번역은 Gemma 3 기반 모델(hell0ks/ja-ko-vn-12b-v2)로 만들었습니다.
+   그래서 이 모델에는 Gemma 이용 약관(Gemma Terms of Use)도 적용됩니다.
+   Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+
+3. 사용 제한: Gemma 이용 약관 3.2항에 따라, Gemma 금지된 사용 정책(Prohibited Use Policy)에
+   어긋나거나 법을 어기는 용도로 이 모델을 쓸 수 없습니다. 이 조건은 이 모델을 쓰는 모든 사람에게
+   적용되며, 모델을 다시 배포할 때도 같은 조건과 약관 사본을 함께 전달해야 합니다.
+
+4. 이 모델은 어떤 보증도 없이 있는 그대로 제공됩니다. 번역이 틀릴 수 있습니다.
+
+약관 전문은 설치 폴더의 licenses 폴더에 있습니다.
+  GEMMA_TERMS_OF_USE.txt / GEMMA_PROHIBITED_USE_POLICY.txt / LICENSE-Apache-2.0.txt
+  https://gemma.ai/resources/terms/
+  https://gemma.ai/resources/prohibited-use/

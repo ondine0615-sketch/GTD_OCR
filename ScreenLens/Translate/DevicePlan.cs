@@ -34,9 +34,14 @@ public sealed record DevicePlan(LocalEngine.ModelSpec Ja, LocalEngine.ModelSpec 
         _ => tier,
     };
 
+    /// <summary>고품질 모델 파일이 이 PC에 있는지. 배포판에서는 내려받지 않으므로 직접 넣은 경우에만 있다.</summary>
+    public static bool HasBigModels(AppSettings s) => System.IO.File.Exists(s.LocalJa) && System.IO.File.Exists(s.LocalEn);
+
     public static DevicePlan Choose(AppSettings s)
     {
         var device = s.Device;
+        // 예전에 고품질을 골라 둔 설정: 파일이 없으면 빠른 모델로
+        if (device == AppSettings.DeviceGpu && !HasBigModels(s)) device = AppSettings.DeviceAuto;
         if (device == AppSettings.DeviceAuto)
             device = NvidiaVramGb() >= 3 ? AppSettings.DeviceGpuSmall : AppSettings.DeviceCpuFast;
 

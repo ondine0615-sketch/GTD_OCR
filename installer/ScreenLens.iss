@@ -6,7 +6,7 @@
 ; 받은 파일 위치: %LOCALAPPDATA%\ScreenLens\data
 
 #define AppName "ScreenLens"
-#define AppVersion "1.1.0"
+#define AppVersion "1.1.1"
 #define AppExe "ScreenLens.exe"
 
 [Setup]
@@ -17,6 +17,8 @@ AppPublisher=ScreenLens
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
+; 내려받는 번역 모델의 이용 조건 (Gemma 약관의 사용 제한을 사용자에게 알리고 동의받는다)
+LicenseFile=..\licenses\MODEL_LICENSE.txt
 ; 관리자 권한 없이 이 사용자에게만 설치
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible

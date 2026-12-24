@@ -10,8 +10,7 @@
      
    - GPU는 그나마 좀 쓸만한 수준으로 올라온 것 같은데, 아직은 많이 미흡합니다. (개선 방향과 방법을 알려주시면 너무 감사할듯...?)
       - 번역 셋은 설치프로그램이 알아서 설치합니다. 몇기가 정도 합니다.
-      - **속도와 품질**: 자동 / 가장 빠르게 / 최고 품질 (고급 설정에서 장치를 직접 고를 수 있어요)
-        - 최고 품질이라고 해도 그렇게 좋진 않습니다. 왠만하면 자동으로 하세요. 속도 차이는 좀 날겁니다. 
+      - **속도와 품질**: 자동 / 가장 빠르게 (고급 설정에서 장치를 직접 고를 수 있어요)
 -  원하시는 분들을 위해 AI는 Claude·GPT·Gemini API를 고를 수 있습니다. API는 이후 원하시는 것을 말씀해주시면 추가하겠습니다. 일단 생각나는데로 넣어놓았습니다. 
 
 ## 주요 기능
@@ -53,3 +52,4 @@
 ## 출처
 - 이름 목록(`ScreenLens/Translate/names.tsv.gz`)은 [EDRDG](https://www.edrdg.org/)의 [JMnedict](https://www.edrdg.org/enamdict/enamdict_doc.html)로 만들었고, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 조건을 따릅니다. 읽기를 한글로 바꾸고 이름마다 하나씩만 골라 담았습니다.
 - 만화 글자 읽기 모델은 [manga-ocr](https://github.com/kha-white/manga-ocr) 계열 모델을 [Manga109-s](http://www.manga109.org/) 데이터셋과 직접 그린 문장으로 추가 학습한 것입니다.
+- 내장 번역 모델은 Tencent Hy-MT2-1.8B를 Gemma 3 기반 모델의 번역으로 추가 학습한 것이라 [Gemma 이용 약관](https://gemma.ai/resources/terms/)이 함께 적용됩니다. 모델과 라이브러리의 전체 고지는 [licenses](licenses/THIRD_PARTY_NOTICES.md)에 있습니다.
